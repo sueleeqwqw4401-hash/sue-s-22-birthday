@@ -43,10 +43,21 @@
   }
 
   /* 위 문장 */
-  .top {
-    font-size: 50px;
-    color: #ff61e9;
-  }
+    .top {
+        font-size: 30px;
+        color: #10f9ff;
+        line-height: 2.0;
+        position: absolute;
+        top: 30px; /* ← 여기 여백 */
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* 중간 문장 */
+    .middle {
+        font-size: 50px;
+        color: #ff61e9;
+    }
 
   /* 아래 문장 */
   .bottom {
@@ -59,7 +70,8 @@
 <body>
 
 <div class="text">
-  <div class="top">It's April 21st</div>
+  <div class="top">Click the any circle</div>
+  <div class="middle">It's April 21st</div>'
   <div class="bottom">happy birthday sue</div>
 </div>
 
