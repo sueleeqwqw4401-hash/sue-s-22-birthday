@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html>
 <head>
 <meta charset="UTF-8">
 <title></title>
@@ -11,40 +11,24 @@
     overflow: hidden;
   }
 
-  /* 공통 원 스타일 */
   .circle {
     position: absolute;
     border-radius: 50%;
     background: #ff61e9;
-    opacity: 0.8;
-    animation: float 10s linear infinite;
+    opacity: 1;
   }
 
-  /* 작은 원 (40px) */
   .small {
-    width: 40px;
-    height: 40px;
-    animation-duration: 6s;
+    width: 50px;
+    height: 50px;
   }
 
-  /* 큰 원 (80px) */
   .big {
-    width: 80px;
-    height: 80px;
-    animation-duration: 12s;
+    width: 90px;
+    height: 90px;
+    opacity: 1;
   }
 
-  /* 움직임 */
-  @keyframes float {
-    0% {
-      transform: translateY(100vh);
-    }
-    100% {
-      transform: translateY(-10vh);
-    }
-  }
-
-  /* 텍스트 */
   .text {
     position: relative;
     z-index: 10;
@@ -62,29 +46,60 @@
 <div class="text">happy birthday sue</div>
 
 <script>
-  const body = document.body;
+  const circles = [];
 
-  // 작은 원 21개
+  function createCircle(sizeClass, speed) {
+    const el = document.createElement("div");
+    el.className = "circle " + sizeClass;
+
+    const size = sizeClass === "small" ? 40 : 80;
+
+    let x = Math.random() * (window.innerWidth - size);
+    let y = Math.random() * (window.innerHeight - size);
+
+    let dx = (Math.random() - 0.5) * speed;
+    let dy = (Math.random() - 0.5) * speed;
+
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+
+    document.body.appendChild(el);
+
+    circles.push({ el, x, y, dx, dy, size });
+  }
+
+  // 작은 원 21개 (빠름)
   for (let i = 0; i < 21; i++) {
-    let circle = document.createElement("div");
-    circle.classList.add("circle", "small");
-
-    circle.style.left = Math.random() * 100 + "vw";
-    circle.style.animationDelay = Math.random() * 5 + "s";
-
-    body.appendChild(circle);
+    createCircle("small", 4);
   }
 
-  // 큰 원 4개
+  // 큰 원 4개 (느림)
   for (let i = 0; i < 4; i++) {
-    let circle = document.createElement("div");
-    circle.classList.add("circle", "big");
-
-    circle.style.left = Math.random() * 100 + "vw";
-    circle.style.animationDelay = Math.random() * 5 + "s";
-
-    body.appendChild(circle);
+    createCircle("big", 2);
   }
+
+  function animate() {
+    circles.forEach(c => {
+      c.x += c.dx;
+      c.y += c.dy;
+
+      // 벽에 부딪히면 방향 반전
+      if (c.x <= 0 || c.x + c.size >= window.innerWidth) {
+        c.dx *= -1;
+      }
+
+      if (c.y <= 0 || c.y + c.size >= window.innerHeight) {
+        c.dy *= -1;
+      }
+
+      c.el.style.left = c.x + "px";
+      c.el.style.top = c.y + "px";
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
 </script>
 
 </body>
