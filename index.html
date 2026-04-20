@@ -29,21 +29,38 @@
     opacity: 1;
   }
 
+  /* 텍스트 전체 중앙정렬 */
   .text {
     position: relative;
     z-index: 10;
+    height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    text-align: center;
+  }
+
+  /* 위 문장 */
+  .top {
+    font-size: 50px;
+    color: #ff61e9;
+  }
+
+  /* 아래 문장 */
+  .bottom {
     font-size: 80px;
+    color: #ff61e9;
   }
 </style>
 </head>
 
 <body>
 
-<div class="text">happy birthday sue</div>
+<div class="text">
+  <div class="top">It's April 21st</div>
+  <div class="bottom">happy birthday sue</div>
+</div>
 
 <script>
   const circles = [];
@@ -52,7 +69,7 @@
     const el = document.createElement("div");
     el.className = "circle " + sizeClass;
 
-    const size = sizeClass === "small" ? 40 : 80;
+    const size = sizeClass === "small" ? 50 : 90;
 
     let x = Math.random() * (window.innerWidth - size);
     let y = Math.random() * (window.innerHeight - size);
@@ -83,7 +100,6 @@
       c.x += c.dx;
       c.y += c.dy;
 
-      // 벽에 부딪히면 방향 반전
       if (c.x <= 0 || c.x + c.size >= window.innerWidth) {
         c.dx *= -1;
       }
