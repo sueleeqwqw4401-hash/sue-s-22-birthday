@@ -1,135 +1,139 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title></title>
+    <meta charset="UTF-8">
+    <title></title>
 
-<style>
-  body {
-    margin: 0;
-    background: white;
-    overflow: hidden;
-  }
+    <style>
+        body {
+            margin: 0;
+            background: white;
+            overflow: hidden;
+        }
 
-  .circle {
-    position: absolute;
-    border-radius: 50%;
-    background: #ff61e9;
-    opacity: 1;
-  }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: #ff61e9;
+            opacity: 1;
+            cursor: pointer;
+        }
 
-  .small {
-    width: 50px;
-    height: 50px;
-  }
+        .small {
+            width: 50px;
+            height: 50px;
+        }
 
-  .big {
-    width: 90px;
-    height: 90px;
-    opacity: 1;
-  }
+        .big {
+            width: 90px;
+            height: 90px;
+            opacity: 1;
+        }
 
-  /* 텍스트 전체 중앙정렬 */
-  .text {
-    position: relative;
-    z-index: 10;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    font-family: Helvetica, Arial, sans-serif;
-  }
+        /* 텍스트 전체 중앙정렬 */
+        .text {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: Helvetica, Arial, sans-serif;
+            pointer-events: none; /* 텍스트 클릭 방해 안되게 */
+        }
 
-  /* 위 문장 */
-    .top {
-        font-size: 30px;
-        color: #10f9ff;
-        line-height: 2.0;
-        position: absolute;
-        top: 30px; /* ← 여기 여백 */
-        left: 50%;
-        transform: translateX(-50%);
-    }
+        .top {
+            font-size: 30px;
+            color: #10f9ff;
+            line-height: 2.0;
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
 
-    /* 중간 문장 */
-    .middle {
-        font-size: 50px;
-        color: #ff61e9;
-    }
+        .middle {
+            font-size: 50px;
+            color: #ff61e9;
+        }
 
-  /* 아래 문장 */
-  .bottom {
-    font-size: 80px;
-    color: #ff61e9;
-  }
-</style>
+        .bottom {
+            font-size: 80px;
+            color: #ff61e9;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="text">
-  <div class="top">Click the any circle</div>
-  <div class="middle">It's April 21st</div>'
-  <div class="bottom">happy birthday sue</div>
-</div>
+    <div class="text">
+        <div class="top">Click any circle</div>
+        <div class="middle">It's April 21st</div>
+        <div class="bottom">happy birthday sue</div>
+    </div>
 
-<script>
-  const circles = [];
+    <script>const redirectUrl = "https://docs.google.com/forms/d/e/1FAIpQLScmUo8ydUZ_nfci0S_5lKjQGCb35WHnl0GZVONZE-j6EFqe4w/viewform";
 
-  function createCircle(sizeClass, speed) {
-    const el = document.createElement("div");
-    el.className = "circle " + sizeClass;
+        const circles = [];
 
-    const size = sizeClass === "small" ? 50 : 90;
+        function createCircle(sizeClass, speed) {
+            const el = document.createElement("div");
+            el.className = "circle " + sizeClass;
 
-    let x = Math.random() * (window.innerWidth - size);
-    let y = Math.random() * (window.innerHeight - size);
+            const size = sizeClass === "small" ? 50 : 90;
 
-    let dx = (Math.random() - 0.5) * speed;
-    let dy = (Math.random() - 0.5) * speed;
+            let x = Math.random() * (window.innerWidth - size);
+            let y = Math.random() * (window.innerHeight - size);
 
-    el.style.left = x + "px";
-    el.style.top = y + "px";
+            let dx = (Math.random() - 0.5) * speed;
+            let dy = (Math.random() - 0.5) * speed;
 
-    document.body.appendChild(el);
+            el.style.left = x + "px";
+            el.style.top = y + "px";
 
-    circles.push({ el, x, y, dx, dy, size });
-  }
+            // 👉 클릭하면 링크 이동
+            el.addEventListener("click", () => {
+                window.location.href = redirectUrl;
+            });
 
-  // 작은 원 21개 (빠름)
-  for (let i = 0; i < 21; i++) {
-    createCircle("small", 4);
-  }
+            document.body.appendChild(el);
 
-  // 큰 원 4개 (느림)
-  for (let i = 0; i < 4; i++) {
-    createCircle("big", 2);
-  }
+            circles.push({ el, x, y, dx, dy, size });
+        }
 
-  function animate() {
-    circles.forEach(c => {
-      c.x += c.dx;
-      c.y += c.dy;
+        // 작은 원 21개
+        for (let i = 0; i < 21; i++) {
+            createCircle("small", 4);
+        }
 
-      if (c.x <= 0 || c.x + c.size >= window.innerWidth) {
-        c.dx *= -1;
-      }
+        // 큰 원 4개
+        for (let i = 0; i < 4; i++) {
+            createCircle("big", 2);
+        }
 
-      if (c.y <= 0 || c.y + c.size >= window.innerHeight) {
-        c.dy *= -1;
-      }
+        function animate() {
+            circles.forEach(c => {
+                c.x += c.dx;
+                c.y += c.dy;
 
-      c.el.style.left = c.x + "px";
-      c.el.style.top = c.y + "px";
-    });
+                if (c.x <= 0 || c.x + c.size >= window.innerWidth) {
+                    c.dx *= -1;
+                }
 
-    requestAnimationFrame(animate);
-  }
+                if (c.y <= 0 || c.y + c.size >= window.innerHeight) {
+                    c.dy *= -1;
+                }
 
-  animate();
-</script>
+                c.el.style.left = c.x + "px";
+                c.el.style.top = c.y + "px";
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();</script>
 
 </body>
 </html>
