@@ -1,25 +1,91 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title></title>
-  <style>
-    body {
-      margin: 0;
-      background-color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-size: 40px;
+<meta charset="UTF-8">
+<title></title>
+
+<style>
+  body {
+    margin: 0;
+    background: white;
+    overflow: hidden;
+  }
+
+  /* 공통 원 스타일 */
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    background: #ff61e9;
+    opacity: 0.8;
+    animation: float 10s linear infinite;
+  }
+
+  /* 작은 원 (40px) */
+  .small {
+    width: 40px;
+    height: 40px;
+    animation-duration: 6s;
+  }
+
+  /* 큰 원 (80px) */
+  .big {
+    width: 80px;
+    height: 80px;
+    animation-duration: 12s;
+  }
+
+  /* 움직임 */
+  @keyframes float {
+    0% {
+      transform: translateY(100vh);
     }
-  </style>
+    100% {
+      transform: translateY(-10vh);
+    }
+  }
+
+  /* 텍스트 */
+  .text {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 40px;
+  }
+</style>
 </head>
-<body style="margin:0; background:white; display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; gap:50px; font-size:40px;">
-  
-  <div style="width:40px; height:40px; background:#ff61e9; border-radius:50%;"></div>
-  
-  happy birthday sue
+
+<body>
+
+<div class="text">happy birthday sue</div>
+
+<script>
+  const body = document.body;
+
+  // 작은 원 21개
+  for (let i = 0; i < 21; i++) {
+    let circle = document.createElement("div");
+    circle.classList.add("circle", "small");
+
+    circle.style.left = Math.random() * 100 + "vw";
+    circle.style.animationDelay = Math.random() * 5 + "s";
+
+    body.appendChild(circle);
+  }
+
+  // 큰 원 4개
+  for (let i = 0; i < 4; i++) {
+    let circle = document.createElement("div");
+    circle.classList.add("circle", "big");
+
+    circle.style.left = Math.random() * 100 + "vw";
+    circle.style.animationDelay = Math.random() * 5 + "s";
+
+    body.appendChild(circle);
+  }
+</script>
 
 </body>
 </html>
